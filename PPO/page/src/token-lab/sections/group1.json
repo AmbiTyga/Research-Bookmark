@@ -1,0 +1,44 @@
+{
+  "1": {
+    "title": "Model roles in RLHF",
+    "nodes": ["actor", "sample", "critic", "reward"],
+    "t": 16,
+    "caption": "The actor gave the period an 85% chance. Before that draw, the critic predicted a return of 0.95. The lab scores the answer with a fixed verifier (+1) and omits the reference model."
+  },
+  "2": {
+    "title": "Policy and value heads",
+    "nodes": ["state", "actor", "critic"],
+    "t": 0,
+    "caption": "Both models read the question alone. The actor’s head produces one logit per vocabulary token, shown here as probabilities after softmax. The critic’s head outputs a single value of 0.40."
+  },
+  "3": {
+    "title": "From action to next state",
+    "nodes": ["state", "sample"],
+    "t": 5,
+    "caption": "The question plus “It updates” is the current state. The sampled token “parameters” is the action. Appending it gives the next state."
+  },
+  "4": {
+    "title": "Next-token probabilities",
+    "nodes": ["state", "actor"],
+    "t": 10,
+    "caption": "Softmax turns the actor’s logits into probabilities. After “It updates parameters using the”, the sampler has a 35% chance of drawing “negative” and a 15% chance of drawing “positive”."
+  },
+  "5": {
+    "title": "Expected return after “negative”",
+    "nodes": ["state", "critic"],
+    "t": 12,
+    "caption": "Adding “negative” raises the critic’s estimate from 0.55 to 0.85. The new value is the expected return for the whole prefix before the sampler draws “gradient”."
+  },
+  "6": {
+    "title": "Sparse terminal reward",
+    "nodes": ["sample", "reward"],
+    "t": 16,
+    "caption": "The period completes the answer. The verifier scores the whole response, but only the eighth token receives +1. The first seven receive zero immediate reward."
+  },
+  "7": {
+    "title": "Sampled KL penalty",
+    "nodes": ["actor", "sample"],
+    "t": 11,
+    "caption": "The rollout policy gave “negative” 35%. With a frozen reference probability of 20% and β = 0.1, the KL penalty would add −0.05596 to this token’s reward. The lab omits this penalty (β = 0)."
+  }
+}

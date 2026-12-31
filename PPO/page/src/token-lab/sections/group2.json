@@ -1,0 +1,44 @@
+{
+  "8": {
+    "title": "Return and advantage",
+    "nodes": ["reward", "critic", "gae"],
+    "t": 17,
+    "caption": "At the final period, the observed return of 1 gives a sample estimate of Q. Subtracting the critic’s 0.95 baseline gives an advantage of +0.05."
+  },
+  "9": {
+    "title": "One-step TD error",
+    "nodes": ["sample", "critic", "gae"],
+    "t": 19,
+    "caption": "After “negative”, the critic’s estimate rises from 0.55 to 0.85. With no immediate reward, the TD error is 0 + 0.85 − 0.55 = +0.30."
+  },
+  "10": {
+    "title": "GAE in reverse",
+    "nodes": ["critic", "gae"],
+    "t": 21,
+    "caption": "For “using”, GAE adds 80% of the next token’s advantage (+0.3796) to a TD error of −0.05. The result is positive at +0.2537."
+  },
+  "11": {
+    "title": "Advantage-weighted policy gradient",
+    "nodes": ["actor", "gae", "policy"],
+    "t": 25,
+    "caption": "The advantage of +0.412 weights the log-probability gradient for “negative”. On this first pass, PPO and vanilla policy gradient give identical gradients despite different losses."
+  },
+  "12": {
+    "title": "PPO ratio clipping",
+    "nodes": ["sample", "actor", "policy"],
+    "t": 25,
+    "caption": "For “negative”, the ratio is 0.35 / 0.35 = 1, so clipping has no effect. The section explores a later pass where 0.49 / 0.35 = 1.4 clips to 1.2."
+  },
+  "13": {
+    "title": "Critic targets and loss",
+    "nodes": ["critic", "gae", "value"],
+    "t": 25,
+    "caption": "For “negative”, the old value plus the advantage gives a fixed target of 0.55 + 0.412 = 0.962. The value loss averages squared prediction errors across all eight tokens."
+  },
+  "14": {
+    "title": "Actor and critic gradients",
+    "nodes": ["policy", "actor", "value", "critic"],
+    "t": 26,
+    "caption": "For “negative”, the lab computes gradients for the chosen logit (−0.033475) and critic value (−0.103). In an LLM, both gradients continue through transformer layers."
+  }
+}

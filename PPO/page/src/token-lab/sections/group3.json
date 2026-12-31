@@ -1,0 +1,38 @@
+{
+  "15": {
+    "title": "One optimizer step",
+    "nodes": ["policy", "value", "step"],
+    "t": 27,
+    "caption": "One SGD step applies the policy gradient to the actor’s logits and the value loss gradient to the critic’s predictions. The lab omits the optional entropy bonus."
+  },
+  "16": {
+    "title": "From rollout to optimization",
+    "nodes": ["reward", "critic", "gae"],
+    "t": 24,
+    "caption": "GAE has reached “It”, the first token. PPO now holds all eight advantages fixed during optimization. The lab skips KL reward shaping and shows one update, though PPO can reuse the rollout for several epochs."
+  },
+  "17": {
+    "title": "When the advantage changes sign",
+    "nodes": ["sample", "critic", "reward", "gae"],
+    "t": 19,
+    "caption": "The lab replays only the correct answer. From the same 0.55 baseline, “negative” gets an advantage of +0.412. In the section’s alternate answer, “positive” leads to zero reward and an advantage of −0.512."
+  },
+  "18": {
+    "title": "How λ weights future errors",
+    "nodes": ["critic", "gae"],
+    "t": 18,
+    "caption": "With γ = 1 and λ = 0.8, “gradient” gets an advantage of 0.10 + 0.8 × 0.05 = 0.14. The table’s illustrative λ of 0.95 would give the final error more weight."
+  },
+  "19": {
+    "title": "From demonstrations to sampled tokens",
+    "nodes": ["sample", "gae", "policy"],
+    "t": 25,
+    "caption": "Supervised fine-tuning increases the probability of a demonstrated token. Here PPO weights the sampled token’s probability ratio by its advantage. On this first pass the ratio is 1, so clipping has no effect."
+  },
+  "20": {
+    "title": "One advantage, two losses",
+    "nodes": ["critic", "gae", "policy", "value"],
+    "t": 25,
+    "caption": "For “negative”, the advantage of +0.412 weights the policy ratio and sets the critic target at 0.55 + 0.412 = 0.962. Each loss averages contributions from all eight tokens."
+  }
+}
