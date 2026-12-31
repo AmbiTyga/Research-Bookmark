@@ -8,7 +8,7 @@ import {readFileSync} from 'node:fs'
 
 test('Every chapter opens a valid simulation frame and set of tiles',()=>{
   const sections={...early,...middle,...late}
-  const markdown=readFileSync(new URL('../../../PPO-RLAI.md',import.meta.url),'utf8')
+  const markdown=readFileSync(new URL('../../../Simplified PPO-LLM.md',import.meta.url),'utf8')
   const headings=[...markdown.matchAll(/^# (\d+)\./gm)].map(match=>match[1])
   assert.deepEqual(Object.keys(sections),headings)
   for (const {nodes,t,caption,title} of Object.values(sections)) {

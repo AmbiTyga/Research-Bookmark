@@ -16,4 +16,4 @@ Follow two sample responses from generation through the optimizer update. Reader
 
 ## Capabilities and Constraints
 
-PPO-RLAI.md supplies the exact text, section order, examples, equations, and code. The uploaded Token Lab simulator follows the eight-token gradient-descent example. The full dashboard follows the overview, and each section opens its corresponding simulation frame. The page uses shadcn/ui and the AmbiTyga logo.
+Simplified PPO-LLM.md supplies the exact text, section order, examples, equations, and code. The uploaded Token Lab simulator follows the eight-token gradient-descent example. The full dashboard follows the overview, and each section opens its corresponding simulation frame. The page uses shadcn/ui and the AmbiTyga logo.
